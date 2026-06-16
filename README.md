@@ -1,6 +1,8 @@
-# NETVISION
+# NETVISION Monitor
 
 Dashboard SaaS de monitoramento de redes em tempo real. Coleta metricas de roteadores MikroTik via RouterOS API, armazena historico em banco de dados e exibe graficos interativos com autenticacao multi-usuario e geracao de relatorios PDF.
+
+**Repositorio:** [github.com/lucascaua-exe/netvision-monitor](https://github.com/lucascaua-exe/netvision-monitor)
 
 ---
 
@@ -125,8 +127,8 @@ Ideal para desenvolvimento no Windows ou Linux sem instalar PostgreSQL/Redis. Ut
 **Passo 1 — Clone o repositorio**
 
 ```bash
-git clone https://github.com/SEU_USUARIO/monitoramento-de-redes.git
-cd monitoramento-de-redes
+git clone https://github.com/lucascaua-exe/netvision-monitor.git
+cd netvision-monitor
 ```
 
 **Passo 2 — Configure o ambiente**
@@ -355,7 +357,7 @@ Arquivos de referencia:
 ## Estrutura do projeto
 
 ```
-monitoramento-de-redes/
+netvision-monitor/
 ├── accounts/              # Usuarios, autenticacao e perfis de acesso
 ├── config/                # Settings Django, URLs, Celery e WSGI
 ├── dashboard/             # Views do painel web
@@ -405,6 +407,31 @@ monitoramento-de-redes/
 - [ ] `CREATE_SUPERUSER=false` apos primeiro deploy
 - [ ] Backup periodico do banco PostgreSQL
 - [ ] HTTPS configurado no proxy reverso
+
+---
+
+## Publicar no GitHub
+
+Se voce for clonar ou contribuir com este projeto, use o repositorio oficial:
+
+```text
+https://github.com/lucascaua-exe/netvision-monitor
+```
+
+Para enviar alteracoes locais (primeira vez):
+
+```bash
+git remote add origin https://github.com/lucascaua-exe/netvision-monitor.git
+git branch -M main
+git push -u origin main
+```
+
+Se o remote ja existir, atualize a URL:
+
+```bash
+git remote set-url origin https://github.com/lucascaua-exe/netvision-monitor.git
+git push -u origin main
+```
 
 ---
 
