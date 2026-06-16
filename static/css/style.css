@@ -1,0 +1,437 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+/* ═══════════════════════════════════════════════════════════
+   NETVISION — Identidade Visual Oficial
+   Paleta: Navy → Teal → Lime Green
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+    /* Cores primárias da marca */
+    --nv-navy: #003B73;
+    --nv-navy-dark: #002654;
+    --nv-navy-light: #004080;
+    --nv-teal: #00A896;
+    --nv-teal-light: #00C9B7;
+    --nv-lime: #48D66E;
+    --nv-lime-bright: #2AF598;
+
+    /* Neutros */
+    --nv-charcoal: #4A5568;
+    --nv-grey: #6B7280;
+    --nv-grey-light: #9CA3AF;
+    --nv-border: #E5E7EB;
+    --nv-bg: #F0F2F5;
+    --nv-bg-card: #FFFFFF;
+
+    /* Semânticas */
+    --nv-success: var(--nv-lime);
+    --nv-danger: #DC3545;
+    --nv-warning: #E6A817;
+    --nv-info: var(--nv-teal);
+
+    /* Gradiente oficial */
+    --nv-gradient: linear-gradient(135deg, var(--nv-navy) 0%, var(--nv-teal) 55%, var(--nv-lime) 100%);
+    --nv-gradient-soft: linear-gradient(135deg, rgba(0, 59, 115, 0.08) 0%, rgba(0, 168, 150, 0.06) 55%, rgba(72, 214, 110, 0.08) 100%);
+
+    /* Bootstrap overrides */
+    --bs-primary: var(--nv-navy);
+    --bs-primary-rgb: 0, 59, 115;
+    --bs-success: var(--nv-lime);
+    --bs-success-rgb: 72, 214, 110;
+    --bs-info: var(--nv-teal);
+    --bs-info-rgb: 0, 168, 150;
+    --bs-body-bg: var(--nv-bg);
+    --bs-body-color: var(--nv-charcoal);
+    --bs-link-color: var(--nv-teal);
+    --bs-link-hover-color: var(--nv-navy);
+
+    /* Aliases legados */
+    --primary: var(--nv-navy);
+    --success: var(--nv-lime);
+    --danger: var(--nv-danger);
+    --warning: var(--nv-warning);
+    --info: var(--nv-teal);
+}
+
+/* ── Tipografia ── */
+body {
+    background-color: var(--nv-bg);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    color: var(--nv-charcoal);
+}
+
+h1, h2, h3, h4, h5, h6,
+.navbar-brand,
+.stat-value,
+.card-header {
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+
+h1 {
+    color: var(--nv-navy);
+    font-weight: 700;
+}
+
+.text-brand { color: var(--nv-navy) !important; }
+.text-teal { color: var(--nv-teal) !important; }
+.text-lime { color: var(--nv-lime) !important; }
+
+/* ── Navbar ── */
+.navbar-netvision {
+    background: var(--nv-navy) !important;
+    border-bottom: 3px solid transparent;
+    border-image: var(--nv-gradient) 1;
+    box-shadow: 0 2px 12px rgba(0, 59, 115, 0.25);
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+.navbar-netvision .navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    color: #fff !important;
+}
+
+.navbar-netvision .nav-link {
+    color: rgba(255, 255, 255, 0.82) !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    padding: 0.45rem 0.85rem !important;
+    transition: background 0.2s, color 0.2s;
+}
+
+.navbar-netvision .nav-link:hover {
+    color: #fff !important;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-netvision .nav-link.active {
+    color: #fff !important;
+    background: rgba(0, 168, 150, 0.35);
+}
+
+.navbar-netvision .badge {
+    background: var(--nv-teal) !important;
+    font-weight: 600;
+}
+
+.main-content {
+    padding-top: 72px;
+    min-height: 100vh;
+}
+
+/* ── Botões ── */
+.btn-primary {
+    background: var(--nv-gradient);
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--nv-gradient);
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 59, 115, 0.3);
+}
+
+.btn-outline-primary {
+    color: var(--nv-navy);
+    border-color: var(--nv-teal);
+    font-weight: 600;
+}
+
+.btn-outline-primary:hover {
+    background: var(--nv-teal);
+    border-color: var(--nv-teal);
+    color: #fff;
+}
+
+.btn-outline-info {
+    color: var(--nv-teal);
+    border-color: var(--nv-teal);
+}
+
+.btn-outline-info:hover {
+    background: var(--nv-teal);
+    border-color: var(--nv-teal);
+}
+
+/* ── Auth (Login / Registro) ── */
+.auth-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--nv-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(0, 168, 150, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(72, 214, 110, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(0, 59, 115, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.auth-card {
+    background: var(--nv-bg-card);
+    border-radius: 16px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 520px;
+    box-shadow: 0 8px 40px rgba(0, 59, 115, 0.12);
+    border: 1px solid var(--nv-border);
+    position: relative;
+    z-index: 1;
+}
+
+.auth-header {
+    margin-bottom: 1.75rem;
+}
+
+.auth-logo {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.auth-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+    color: var(--nv-navy);
+    margin: 0;
+}
+
+.auth-tagline {
+    font-family: 'Inter', sans-serif;
+    color: var(--nv-grey);
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.auth-divider {
+    height: 2px;
+    background: var(--nv-gradient);
+    border: none;
+    margin: 1rem auto 1.5rem;
+    width: 60px;
+    opacity: 0.7;
+}
+
+.auth-card .form-control:focus {
+    border-color: var(--nv-teal);
+    box-shadow: 0 0 0 0.2rem rgba(0, 168, 150, 0.2);
+}
+
+.auth-card a {
+    color: var(--nv-teal);
+    font-weight: 500;
+}
+
+.auth-card a:hover {
+    color: var(--nv-navy);
+}
+
+/* ── Cards de estatísticas ── */
+.stat-card {
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0, 59, 115, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: var(--nv-bg-card);
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 59, 115, 0.1);
+}
+
+.stat-card .card-body {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+}
+
+.stat-icon {
+    font-size: 2rem;
+    opacity: 0.9;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--nv-navy);
+}
+
+.stat-label {
+    font-size: 0.82rem;
+    color: var(--nv-grey);
+    margin-top: 0.25rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.stat-primary { border-left: 4px solid var(--nv-navy); }
+.stat-primary .stat-icon { color: var(--nv-navy); }
+
+.stat-success { border-left: 4px solid var(--nv-lime); }
+.stat-success .stat-icon { color: var(--nv-lime); }
+
+.stat-danger { border-left: 4px solid var(--nv-danger); }
+.stat-danger .stat-icon { color: var(--nv-danger); }
+
+.stat-warning { border-left: 4px solid var(--nv-warning); }
+.stat-warning .stat-icon { color: var(--nv-warning); }
+
+.stat-info { border-left: 4px solid var(--nv-teal); }
+.stat-info .stat-icon { color: var(--nv-teal); }
+
+/* ── Status badges ── */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 0.35em 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.status-online { background-color: var(--nv-lime) !important; color: var(--nv-navy-dark) !important; }
+.status-offline { background-color: var(--nv-danger) !important; }
+.status-unknown { background-color: var(--nv-grey) !important; }
+
+/* ── Cards gerais ── */
+.router-card {
+    border: 1px solid var(--nv-border);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 59, 115, 0.05);
+    transition: box-shadow 0.2s, border-color 0.2s;
+    background: var(--nv-bg-card);
+}
+
+.router-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 59, 115, 0.1);
+    border-color: var(--nv-teal-light);
+}
+
+.card {
+    border: 1px solid var(--nv-border);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 59, 115, 0.04);
+    background: var(--nv-bg-card);
+}
+
+.card-header {
+    background: var(--nv-gradient-soft);
+    border-bottom: 1px solid var(--nv-border);
+    font-weight: 600;
+    color: var(--nv-navy);
+    border-radius: 14px 14px 0 0 !important;
+    font-size: 0.95rem;
+}
+
+.card-header i {
+    color: var(--nv-teal);
+    margin-right: 0.35rem;
+}
+
+/* ── Tabelas ── */
+.table th {
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--nv-grey);
+    border-bottom-width: 1px;
+    background: var(--nv-gradient-soft);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 168, 150, 0.04);
+}
+
+.table a {
+    color: var(--nv-navy);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.table a:hover {
+    color: var(--nv-teal);
+}
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+    background: transparent;
+    padding: 0;
+}
+
+.breadcrumb-item a {
+    color: var(--nv-teal);
+    text-decoration: none;
+}
+
+.breadcrumb-item.active {
+    color: var(--nv-grey);
+}
+
+/* ── Alerts ── */
+.alert-info {
+    background: rgba(0, 168, 150, 0.08);
+    border-color: var(--nv-teal-light);
+    color: var(--nv-navy);
+}
+
+/* ── Modal ── */
+.modal-header {
+    background: var(--nv-gradient-soft);
+    border-bottom: 1px solid var(--nv-border);
+}
+
+.modal-title {
+    color: var(--nv-navy);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+/* ── Page header accent ── */
+.page-accent {
+    height: 3px;
+    background: var(--nv-gradient);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    width: 80px;
+}
+
+/* ── Footer brand (auth) ── */
+.auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    color: var(--nv-grey-light);
+}
+
+@media (max-width: 768px) {
+    .stat-value { font-size: 1.25rem; }
+    .display-6 { font-size: 1.25rem; }
+    .auth-logo { max-width: 340px; }
+    .auth-card { max-width: 100%; }
+}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar — NETVISION{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="text-center mb-3">
+            <h1 class="auth-brand mb-1">NETVISION</h1>
+            <hr class="auth-divider">
+            <p class="auth-tagline">Criar nova conta</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-brand" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                <input type="{% if 'password' in field.name %}password{% else %}text{% endif %}"
+                       name="{{ field.name }}"
+                       id="{{ field.id_for_label }}"
+                       class="form-control"
+                       {% if field.field.required %}required{% endif %}>
+                {% if field.errors %}
+                <div class="text-danger small">{{ field.errors.0 }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn btn-primary w-100">Registrar</button>
+        </form>
+
+        <p class="text-center mt-3 mb-0">
+            <a href="{% url 'login' %}">Já tenho conta</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

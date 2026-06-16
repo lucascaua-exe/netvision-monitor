@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+*.sqlite3
+media/
+staticfiles/
+
+# Environment (nunca commitar segredos)
+.env
+.env.local
+!.env.example
+!.env.docker.example
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Testes e cobertura
+htmlcov/
+.coverage
+.pytest_cache/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+*.pid
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Cursor / assets locais
+.cursor/

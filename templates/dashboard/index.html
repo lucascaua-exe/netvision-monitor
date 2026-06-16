@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — NETVISION{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="bi bi-speedometer2 text-teal"></i> Dashboard</h1>
+        <span class="text-muted" id="last-update">Atualizando...</span>
+    </div>
+
+    <div class="row g-3 mb-4" id="summary-cards">
+        <div class="col-md-3">
+            <div class="card stat-card stat-primary">
+                <div class="card-body">
+                    <div class="stat-icon"><i class="bi bi-hdd-network"></i></div>
+                    <div class="stat-value" id="total-routers">—</div>
+                    <div class="stat-label">Roteadores</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card stat-success">
+                <div class="card-body">
+                    <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+                    <div class="stat-value" id="online-routers">—</div>
+                    <div class="stat-label">Online</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card stat-danger">
+                <div class="card-body">
+                    <div class="stat-icon"><i class="bi bi-x-circle"></i></div>
+                    <div class="stat-value" id="offline-routers">—</div>
+                    <div class="stat-label">Offline</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card stat-card stat-warning">
+                <div class="card-body">
+                    <div class="stat-icon"><i class="bi bi-lightning"></i></div>
+                    <div class="stat-value" id="avg-latency">—</div>
+                    <div class="stat-label">Latência Média</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header"><i class="bi bi-cpu"></i> CPU Média</div>
+                <div class="card-body">
+                    <div class="display-6" id="avg-cpu">—</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header"><i class="bi bi-arrow-down-up"></i> Banda Total</div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="text-success display-6 text-lime" id="total-rx">—</div>
+                            <small class="text-muted">Download</small>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-info display-6 text-teal" id="total-tx">—</div>
+                            <small class="text-muted">Upload</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-list-ul"></i> Roteadores Recentes</span>
+            <a href="{% url 'router-list' %}" class="btn btn-sm btn-outline-primary">Ver todos</a>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="routers-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>IP</th>
+                            <th>Status</th>
+                            <th>Uptime</th>
+                            <th>Última conexão</th>
+                        </tr>
+                    </thead>
+                    <tbody id="routers-tbody">
+                        <tr><td colspan="5" class="text-center text-muted py-4">Carregando...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Login — NETVISION{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <div class="text-center auth-header">
+            <img src="/static/img/netvision-sem-fundo.png"
+                 alt="NETVISION — Network Monitoring Dashboard"
+                 class="auth-logo">
+        </div>
+
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            Usuário ou senha inválidos.
+        </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-brand">Usuário</label>
+                <input type="text" name="username" class="form-control" required autofocus>
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold text-brand">Senha</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">
+                <i class="bi bi-box-arrow-in-right"></i> Entrar
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}
